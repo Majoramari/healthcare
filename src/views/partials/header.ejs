@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title><%= title %></title>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="/" class="logo">
+            <img src="/assets/logo.png" alt="HealthCare Logo" class="logo-img">
+            <span class="logo-text">HealthCare</span>
+        </a>
+
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="/" class="nav-link active">Home</a></li>
+
+            <% if (currentUser) { %>
+                <% if (currentUser.role !== "ADMIN") { %>
+                    <li class="nav-item"><a href="/calories" class="nav-link">Fruits</a></li>
+                    <li class="nav-item"><a href="/symptoms" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="/analysis" class="nav-link">Contact us</a></li>
+                    <li class="nav-item"><a href="/profile" class="nav-link">Contact us</a></li>
+                <% } %>
+
+                <% if (currentUser.role === "ADMIN") { %>
+                    <li class="nav-item"><a href="/admin" class="nav-link">Admin</a></li>
+                <% } %>
+
+                <li class="nav-item">
+                    <form method="post" action="/logout">
+                        <button type="submit">Logout</button>
+                    </form>
+                </li>
+
+            <% } else { %>
+                <li class="nav-item"><a href="/login" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="/register" class="nav-link">Register</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+
+<main>
