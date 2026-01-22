@@ -1,0 +1,15 @@
+<% const title = 'Home — Health Care'; %>
+<% const isLanding = !currentUser; %>
+<%- include('../partials/header', {title, currentUser, isLanding }) %>
+
+<% if (!currentUser) { %>
+<% } else { %>
+    <h1>Home</h1>
+    <p>Test</p>
+
+    <div class="grid">
+
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>
