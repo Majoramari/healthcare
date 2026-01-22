@@ -1,0 +1,33 @@
+{
+	"name": "healthcare",
+	"version": "0.0.2",
+	"type": "module",
+	"main": "src/server.js",
+	"engines": {
+		"node": ">=24.0.0"
+	},
+	"scripts": {
+		"dev": "node --env-file=.env --watch src/server.js",
+		"prisma": "npx prisma",
+		"prisma:generate": "npm run prisma -- generate",
+		"prisma:migrate": "npm run prisma -- migrate",
+		"prisma:seed": "npm run prisma -- db seed",
+		"prisma:studio": "npm run prisma -- studio",
+		"start": "node src/server.js",
+		"start:env": "node --env-file=.env.production src/server.js"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.7",
+		"prisma": "^7.2.0"
+	},
+	"dependencies": {
+		"@prisma/adapter-pg": "^7.2.0",
+		"@prisma/client": "^7.2.0",
+		"ejs": "^3.1.10",
+		"express": "^5.1.0",
+		"express-session": "^1.18.1",
+		"morgan": "^1.10.1",
+		"pg": "^8.12.0",
+		"zod": "^4.1.13"
+	}
+}
