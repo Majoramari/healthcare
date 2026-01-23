@@ -1,14 +1,58 @@
 <% const title = 'Home — Health Care'; %>
 <% const isLanding = !currentUser; %>
-<%- include('../partials/header', {title, currentUser, isLanding }) %>
+<%- include('../partials/header', { title, currentUser, isLanding }) %>
 
 <% if (!currentUser) { %>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to <br/>Health Care</h1>
+            <p class="hero-text">Track calories, check symptoms, and keep your health history in your private
+                profile.</p>
+            <div class="hero-buttons">
+                <a class="btn btn-primary" href="/signup">Create account</a>
+                <a class="btn btn-secondary" href="/login">Login</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="/assets/hero_main.svg" alt="Health hero"/>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="section-header">
+            <div>
+                <h2>Services</h2>
+                <p>Tools included in the app.</p>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <h3 class="service-title">Calories tracker</h3>
+                <p class="service-desc">Log foods, adjust quantity, and estimate daily needs.</p>
+            </div>
+            <div class="service-card">
+                <h3 class="service-title">Symptoms checker</h3>
+                <p class="service-desc">Select symptoms and get possible matches.</p>
+            </div>
+            <div class="service-card">
+                <h3 class="service-title">Medical analysis</h3>
+                <p class="service-desc">Check values against reference ranges.</p>
+            </div>
+        </div>
+    </section>
 <% } else { %>
-    <h1>Home</h1>
-    <p>Test</p>
+    <h1>Articles</h1>
 
     <div class="grid">
-
+        <% for (const post of posts) { %>
+            <div class="card">
+                <img src="<%= post.imageUrl %>" alt="<%= post.title %>"/>
+                <div class="card-body">
+                    <h3><%= post.title %></h3>
+                </div>
+            </div>
+        <% } %>
     </div>
 <% } %>
 
