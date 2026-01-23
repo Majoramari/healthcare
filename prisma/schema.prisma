@@ -1,0 +1,142 @@
+generator client {
+  provider   = "prisma-client"
+  output     = "../src/generated/prisma"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+model User {
+  id       String @id @default(uuid())
+  email    String @unique
+  password String
+
+  role     Role    @default(USER)
+  isActive Boolean @default(true)
+
+  firstName String?
+  lastName  String?
+  age       Int?
+  gender    Gender?
+  heightCm  Int?
+  weightKg  Int?
+
+  diseaseRecords DiseaseRecord[]
+  calorieLogs    CalorieLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([role])
+}
+
+model BlogPost {
+  id      String @id @default(uuid())
+  title   String
+  imageId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Symptom {
+  id             String  @id @default(uuid())
+  name           String  @unique
+  nameNormalized String?
+
+  diseaseSymptoms DiseaseSymptom[]
+
+  @@index([name])
+  @@index([nameNormalized])
+}
+
+model Disease {
+  id   String @id @default(uuid())
+  name String @unique
+
+  diseaseSymptoms DiseaseSymptom[]
+
+  @@index([name])
+}
+
+model DiseaseSymptom {
+  id        String @id @default(uuid())
+  diseaseId String
+  symptomId String
+  weight    Int    @default(1)
+
+  disease Disease @relation(fields: [diseaseId], references: [id], onDelete: Cascade)
+  symptom Symptom @relation(fields: [symptomId], references: [id], onDelete: Cascade)
+
+  @@unique([diseaseId, symptomId])
+  @@index([diseaseId])
+  @@index([symptomId])
+}
+
+model DiseaseRecord {
+  id          String   @id @default(uuid())
+  userId      String
+  diseaseName String
+  probability Int
+  symptoms    String[]
+  age         Int?
+  gender      Gender?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Food {
+  id             String  @id @default(uuid())
+  name           String  @unique
+  nameNormalized String?
+
+  calories Int
+
+  @@index([name])
+  @@index([nameNormalized])
+}
+
+model CalorieLog {
+  id       String   @id @default(uuid())
+  userId   String
+  date     DateTime
+  foodName String
+  calories Int
+  quantity Float    @default(1)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([date])
+}
+
+model MedicalTest {
+  id   String @id @default(uuid())
+  name String @unique
+  unit String
+
+  low  Float
+  high Float
+
+  @@index([name])
+}
