@@ -4,6 +4,7 @@ import express from "express";
 import session from "express-session";
 import morgan from "morgan";
 import env from "./config/env.js";
+import routes from "./routes/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,6 +45,8 @@ app.set("views", path.join(__dirname, "views"));
 
 // Static assets (Css/Js/Images).
 app.use(express.static(path.join(__dirname, "..", "public")));
+
+app.use("/", routes);
 
 // 404 not found
 app.use((_req, res) => {
