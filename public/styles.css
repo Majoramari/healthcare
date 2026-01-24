@@ -87,12 +87,107 @@ textarea {
 }
 
 /* Focus styles */
+/*
+  Global focus treatment:
+  - Links/buttons keep a classic outline for accessibility.
+  - Inputs/textareas/selects use a border + soft glow (like the auth page inputs).
+  This is global so every form in the app feels consistent.
+*/
 a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
+button:focus-visible {
 	outline: 0.2rem solid var(--primary);
 	outline-offset: 0.2rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 0.4rem rgb(83 188 113 / 0.18);
+	outline: none;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+	border-color: var(--primary);
+	box-shadow: 0 0 0 0.4rem rgb(83 188 113 / 0.18);
+	outline: none;
+}
+
+/*
+  Custom checkbox:
+  We don't rely on accent-color here because some browsers still render a dark/black
+  checkmark. This approach guarantees:
+  - checked background = --primary
+  - checkmark color     = --background
+*/
+input[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 1.8rem;
+	height: 1.8rem;
+	border-radius: 0.5rem;
+	border: 0.1rem solid rgb(11 13 11 / 0.25);
+	background-color: #ffffff;
+	position: relative;
+	display: inline-block;
+}
+
+input[type="checkbox"]::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 48%;
+	width: 0.5rem;
+	height: 0.95rem;
+	border: solid currentColor;
+	border-width: 0 0.22rem 0.22rem 0;
+	transform: translate(-50%, -50%) rotate(45deg) scale(0);
+	transition: transform 0.12s ease;
+}
+
+input[type="checkbox"]:checked {
+	background-color: var(--primary);
+	border-color: var(--primary);
+	color: var(--background);
+}
+
+input[type="checkbox"]:checked::after {
+	transform: translate(-50%, -50%) rotate(45deg) scale(1);
+}
+
+/*
+  Custom radio:
+  A simple filled dot so it matches the theme. Used in the segmented control.
+*/
+input[type="radio"] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 1.8rem;
+	height: 1.8rem;
+	border-radius: 50%;
+	border: 0.1rem solid rgb(11 13 11 / 0.25);
+	background-color: #ffffff;
+	position: relative;
+	display: inline-block;
+}
+
+input[type="radio"]::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 0.8rem;
+	height: 0.8rem;
+	border-radius: 50%;
+	background-color: var(--primary);
+	transform: translate(-50%, -50%) scale(0);
+	transition: transform 0.12s ease;
+}
+
+input[type="radio"]:checked::after {
+	transform: translate(-50%, -50%) scale(1);
 }
 
 ::selection {
@@ -128,6 +223,55 @@ textarea:focus-visible {
 
 .btn-secondary:hover {
 	border-color: rgb(11 13 11 / 0.35);
+}
+
+.btn-danger {
+	background-color: #dc2626;
+	color: var(--background);
+}
+
+.btn-danger:hover {
+	filter: brightness(0.95);
+}
+
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgb(11 13 11 / 0.55);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2.4rem;
+	z-index: 2000;
+}
+
+.modal-overlay[hidden] {
+	display: none;
+}
+
+.modal-dialog {
+	width: min(52rem, 100%);
+	background-color: #ffffff;
+	border-radius: 1.6rem;
+	border: 0.1rem solid rgb(11 13 11 / 0.1);
+	box-shadow: 0 2.4rem 6.4rem rgb(0 0 0 / 0.18);
+	padding: 2rem;
+}
+
+.modal-title {
+	font-size: 2.2rem;
+}
+
+.modal-text {
+	margin-top: 0.8rem;
+	color: rgb(11 13 11 / 0.75);
+}
+
+.modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 1rem;
+	margin-top: 2rem;
 }
 
 /* Header */
@@ -169,9 +313,10 @@ nav {
 	font-size: 2rem;
 	line-height: 1;
 }
+
 .nav-menu {
 	display: flex;
-	gap: 4rem;
+	gap: 2rem;
 	align-items: center;
 }
 
@@ -203,6 +348,34 @@ nav {
 	transform: scaleX(1); /* full width */
 }
 
+.nav-action-icon {
+	background-color: var(--primary);
+	color: var(--background);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.6rem;
+	height: 3.6rem;
+	border-radius: 9999px;
+	box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.14);
+	transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.nav-action-icon:hover {
+	filter: brightness(0.95);
+	transform: translateY(-0.1rem);
+}
+
+.nav-action-icon svg {
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+.nav-action-icon:focus-visible {
+	outline: 0.2rem solid #fff;
+	outline-offset: 0.2rem;
+}
+
 /* Layout */
 
 main {
@@ -219,6 +392,251 @@ footer {
 footer p {
 	font-size: 1.3rem;
 	color: rgb(11 13 11 / 0.7);
+}
+
+/* Error page */
+.error-head {
+	max-width: 22ch;
+	margin: 6rem auto 1.2rem;
+	text-align: center;
+	letter-spacing: -0.02em;
+}
+
+.error-content {
+	max-width: 70ch;
+	margin: 0 auto 2.4rem;
+	text-align: center;
+	color: rgb(11 13 11 / 0.72);
+}
+
+.error-content + .btn {
+	display: block;
+	width: fit-content;
+	margin: 0 auto;
+}
+
+/* Auth pages */
+/*
+ 	Auth layout overview:
+ 	- .auth-shell centers the card in the page.
+ 	- .auth-card is a 2-column grid (form panel + visual panel).
+ 	- The signup form uses two steps; JS sets a min-height on .form to avoid the card
+ 	  resizing ("jumping") when switching between steps.
+ */
+.auth-shell {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem 0;
+}
+
+/* 2-column card container */
+.auth-card {
+	width: min(102rem, 100%);
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	gap: 0;
+	background-color: hsl(from var(--background) h s calc(l + 10));
+	border: 0.1rem solid rgb(11 13 11 / 0.08);
+	border-radius: 2rem;
+	overflow: hidden;
+	box-shadow: 0 1.2rem 3.2rem rgb(0 0 0 / 0.06);
+}
+
+.auth-panel {
+	padding: 3.2rem;
+}
+
+.auth-title {
+	font-size: 3.2rem;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+.auth-foot {
+	margin-top: 2rem;
+}
+
+.auth-foot a {
+	color: var(--primary);
+	font-weight: 600;
+}
+
+.auth-foot a:hover {
+	text-decoration: underline;
+}
+
+.form {
+	margin-top: 2rem;
+	/* JS sets min-height on this element so step switches don't change the card height */
+	transition: min-height 0.18s ease;
+	display: flex;
+	flex-direction: column;
+}
+
+.form-step {
+	display: none;
+}
+
+.form-step.is-active {
+	/*
+ 		Active step becomes a flex column so we can push the action buttons to the bottom.
+ 		This keeps Next / Back / Create account aligned at the same vertical position.
+ 	*/
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.field {
+	margin-top: 1.4rem;
+}
+
+.field label {
+	display: block;
+	font-size: 1.4rem;
+	font-weight: 600;
+	margin-bottom: 0.6rem;
+}
+
+.form input[type="email"],
+.form input[type="password"],
+.form input[type="text"],
+.form input[type="number"] {
+	width: 100%;
+	padding: 1.2rem 1.4rem;
+	border-radius: 1.2rem;
+	border: 0.1rem solid rgb(11 13 11 / 0.18);
+	background-color: #ffffff;
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.2rem;
+	margin-top: 1.4rem;
+}
+
+.check {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	margin-top: 1.2rem;
+	color: rgb(11 13 11 / 0.8);
+}
+
+.check input[type="checkbox"] {
+	margin-top: 0.3rem;
+}
+
+.check a {
+	color: var(--primary);
+	font-weight: 600;
+}
+
+.check a:hover {
+	text-decoration: underline;
+}
+
+.step-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 1rem;
+	/* Push the action row to the bottom of the active step */
+	margin-top: auto;
+	padding-top: 2rem;
+}
+
+.btn-tonal {
+	background-color: rgb(83 188 113 / 0.12);
+	color: var(--text);
+}
+
+.btn-tonal:hover {
+	background-color: rgb(83 188 113 / 0.18);
+}
+
+.alert {
+	margin-top: 1.6rem;
+	padding: 1.2rem 1.4rem;
+	border-radius: 1.2rem;
+	background-color: rgb(220 38 38 / 0.08);
+	border: 0.1rem solid rgb(220 38 38 / 0.18);
+	color: rgb(185 28 28);
+}
+
+.toast {
+	margin-top: 1.2rem;
+	padding: 1.2rem 1.4rem;
+	border-radius: 1.2rem;
+	font-weight: 600;
+}
+
+.toast--error {
+	background-color: rgb(220 38 38 / 0.08);
+	border: 0.1rem solid rgb(220 38 38 / 0.18);
+	color: rgb(185 28 28);
+}
+
+.segmented {
+	display: inline-grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.8rem;
+}
+
+.segmented input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.segmented label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	padding: 1.1rem 1.2rem;
+	border-radius: 1.2rem;
+	border: 0.1rem solid rgb(11 13 11 / 0.18);
+	background-color: #ffffff;
+	cursor: pointer;
+	user-select: none;
+	transition:
+		border-color 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.segmented input:checked + label {
+	border-color: rgb(83 188 113 / 0.7);
+	background-color: rgb(83 188 113 / 0.12);
+}
+
+.segmented-icon {
+	font-size: 1.6rem;
+	line-height: 1;
+}
+
+.auth-visual {
+	background: linear-gradient(
+		135deg,
+		rgb(83 188 113 / 0.14),
+		rgb(142 228 166 / 0.18)
+	);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2.4rem;
+}
+
+.auth-image {
+	width: 100%;
+	max-width: 42rem;
+	height: auto;
+	object-fit: contain;
 }
 
 /* Home */
@@ -332,14 +750,6 @@ footer p {
 	border: 0.1rem solid rgb(11 13 11 / 0.08);
 	background-color: #ffffff;
 	box-shadow: 0 0.8rem 2.4rem rgb(0 0 0 / 0.04);
-	transition:
-		transform 0.15s ease,
-		box-shadow 0.15s ease;
-}
-
-.card:hover {
-	transform: translateY(-0.2rem);
-	box-shadow: 0 1.2rem 3.2rem rgb(0 0 0 / 0.06);
 }
 
 .card img {
@@ -398,4 +808,25 @@ footer p {
 	.grid {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* Profile */
+.profile-username {
+	color: var(--primary);
+}
+
+.profile-card {
+	margin: 2rem 0;
+	padding: 0.5rem 2rem;
+}
+
+.profile-actions {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-top: 1.6rem;
+}
+
+.profile-actions-right {
+	margin-left: auto;
 }
