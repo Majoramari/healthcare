@@ -1,0 +1,45 @@
+<% const title = "Login — Health Care"; %>
+<%- include('../../partials/header', { title, currentUser }) %>
+
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-panel">
+            <h1 class="auth-title">Login</h1>
+
+            <% if (error) { %>
+                <div class="alert" role="alert"><%= error %></div>
+            <% } %>
+
+            <div id="loginToast" class="toast toast--error" hidden role="status" aria-live="polite"></div>
+
+            <form id="loginForm" method="post"
+                  action="/login<%= next && next !== '/' ? `?next=${encodeURIComponent(next)}` : '' %>" class="form"
+                  novalidate>
+                <div class="field">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="email" type="email" required value="<%= values?.email ?? '' %>"
+                           autocomplete="email"/>
+                </div>
+
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" required autocomplete="current-password"/>
+                </div>
+
+                <div class="step-actions">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+
+            <p class="muted auth-foot">Don't have an account? <a href="/signup">Sign up</a></p>
+        </div>
+
+        <div class="auth-visual" aria-hidden="true">
+            <img src="/assets/login_sider.png" alt="" class="auth-image"/>
+        </div>
+    </div>
+</section>
+
+<script src="/js/login.js" type="module"></script>
+
+<%- include('../../partials/footer') %>
