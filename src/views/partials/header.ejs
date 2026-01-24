@@ -22,25 +22,25 @@
 
             <% if (currentUser) { %>
                 <% if (currentUser.role !== "ADMIN") { %>
-                    <li class="nav-item"><a href="/calories" class="nav-link">Fruits</a></li>
-                    <li class="nav-item"><a href="/symptoms" class="nav-link">Services</a></li>
-                    <li class="nav-item"><a href="/analysis" class="nav-link">Contact us</a></li>
-                    <li class="nav-item"><a href="/profile" class="nav-link">Contact us</a></li>
+                    <li class="nav-item"><a href="/calories" class="nav-link">Calories</a></li>
+                    <li class="nav-item"><a href="/symptoms" class="nav-link">Symptoms</a></li>
+                    <li class="nav-item"><a href="/analysis" class="nav-link">Medical Analysis</a></li>
+                    <li class="nav-item">
+                        <a href="/profile" class="nav-action-icon" aria-label="Profile" title="Profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                        </a>
+                    </li>
                 <% } %>
 
                 <% if (currentUser.role === "ADMIN") { %>
                     <li class="nav-item"><a href="/admin" class="nav-link">Admin</a></li>
                 <% } %>
-
-                <li class="nav-item">
-                    <form method="post" action="/logout">
-                        <button type="submit">Logout</button>
-                    </form>
-                </li>
-
             <% } else { %>
                 <li class="nav-item"><a href="/login" class="nav-link">Login</a></li>
-                <li class="nav-item"><a href="/register" class="nav-link">Register</a></li>
+                <li class="nav-item"><a href="/signup" class="nav-link">Sign up</a></li>
             <% } %>
         </ul>
     </nav>
