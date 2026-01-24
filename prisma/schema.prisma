@@ -44,9 +44,10 @@ model User {
 }
 
 model BlogPost {
-  id      String @id @default(uuid())
-  title   String
-  imageId String
+  id       String  @id @default(uuid())
+  title    String
+  imageUrl String
+  imageId  String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -108,7 +109,15 @@ model Food {
   name           String  @unique
   nameNormalized String?
 
-  calories Int
+  grams   Int?
+  protein Float?
+  carb    Float?
+  df      Float?
+  tf      Float?
+  ff      Float?
+
+  caloriesRaw Float?
+  calories    Int
 
   @@index([name])
   @@index([nameNormalized])
