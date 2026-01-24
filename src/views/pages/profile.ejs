@@ -1,0 +1,44 @@
+<% const title = 'Profile — Health Care'; %>
+<%- include('../partials/header', { title, currentUser }) %>
+
+<h3>Welcome, <span class="profile-username"><%= user.firstName %>!</span></h3>
+
+<div class="card profile-card">
+    <div class="card-body profile-card-body">
+        <p><strong>Email:</strong> <%= user.email %></p>
+        <p><strong>Name:</strong> <%= `${user.firstName} ${user.lastName}` %></p>
+        <p><strong>Age:</strong> <%= user.age %></p>
+        <p>
+            <strong>Gender:</strong> <%= user.gender ? user.gender.toString().charAt(0).toUpperCase() + user.gender.toString().slice(1).toLowerCase() : '' %>
+        </p>
+        <p><strong>Height:</strong> <%= user.heightCm %> (cm)</p>
+        <p><strong>Weight:</strong> <%= user.weightKg %> (kg)</p>
+
+        <div class="profile-actions">
+            <a class="btn btn-primary" href="/profile/edit">Edit</a>
+
+            <form method="post" action="/logout">
+                <button type="submit" class="btn btn-secondary">Logout</button>
+            </form>
+
+            <form id="deleteAccountForm" class="profile-actions-right" method="post" action="/profile/delete">
+                <button id="openDeleteAccountModal" type="button" class="btn btn-danger">Delete account</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="deleteAccountModal" class="modal-overlay" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteAccountTitle">
+        <h3 id="deleteAccountTitle" class="modal-title">Delete account</h3>
+        <p class="modal-text">Are you sure you want to delete your account? This action cannot be undone.</p>
+        <div class="modal-actions">
+            <button id="cancelDeleteAccount" type="button" class="btn btn-secondary">Cancel</button>
+            <button id="confirmDeleteAccount" type="button" class="btn btn-danger">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/js/profile.js"></script>
+
+<%- include('../partials/footer') %>

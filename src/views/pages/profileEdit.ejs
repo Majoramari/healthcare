@@ -1,0 +1,69 @@
+<% const title = 'Edit Profile — Health Care'; %>
+<%- include('../partials/header', { title, currentUser }) %>
+
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-panel">
+            <h1 class="auth-title">Edit Profile</h1>
+
+            <form method="post" action="/profile/edit" class="form" novalidate>
+                <div class="row">
+                    <div class="field">
+                        <label for="editFirstName">First name</label>
+                        <input id="editFirstName" name="firstName" type="text" value="<%= user.firstName ?? '' %>"
+                               autocomplete="given-name"/>
+                    </div>
+                    <div class="field">
+                        <label for="editLastName">Last name</label>
+                        <input id="editLastName" name="lastName" type="text" value="<%= user.lastName ?? '' %>"
+                               autocomplete="family-name"/>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="editAge">Age</label>
+                        <input id="editAge" name="age" type="number" min="1" max="120" value="<%= user.age ?? '' %>"/>
+                    </div>
+                    <div class="field">
+                        <label>Gender</label>
+                        <div class="segmented" role="radiogroup" aria-label="Gender">
+                            <input id="editGenderMale" type="radio" name="gender"
+                                   value="male" <%= user.gender === 'MALE' ? 'checked' : '' %> />
+                            <label for="editGenderMale"><span class="segmented-icon"
+                                                              aria-hidden="true">♂</span>Male</label>
+
+                            <input id="editGenderFemale" type="radio" name="gender"
+                                   value="female" <%= user.gender === 'FEMALE' ? 'checked' : '' %> />
+                            <label for="editGenderFemale"><span class="segmented-icon" aria-hidden="true">♀</span>Female</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="editHeight">Height (cm)</label>
+                        <input id="editHeight" name="heightCm" type="number" min="50" max="250"
+                               value="<%= user.heightCm ?? '' %>"/>
+                    </div>
+                    <div class="field">
+                        <label for="editWeight">Weight (kg)</label>
+                        <input id="editWeight" name="weightKg" type="number" min="20" max="400"
+                               value="<%= user.weightKg ?? '' %>"/>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <a href="/profile" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="auth-visual" aria-hidden="true">
+            <img src="/assets/login_sider.png" alt="" class="auth-image"/>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>
