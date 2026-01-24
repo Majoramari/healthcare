@@ -21,7 +21,7 @@ app.use(express.json({ limit: "10mb" }));
 // Session-based authentication
 app.use(
 	session({
-		secret: env.NODE_ENV,
+		secret: env.SESSION_SECRET,
 		resave: false,
 		saveUninitialized: false,
 		cookie: {
