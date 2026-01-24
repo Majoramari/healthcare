@@ -1,0 +1,23 @@
+<h1 class="error-head"><%= heading %></h1>
+<p class="error-content">
+    <%
+    const quoteList = [
+        "an apple a day keeps the doctor away.",
+        "a walk each day keeps stress at bay.",
+        "drink water clear, stay strong all year.",
+        "sleep at night, feel sharp and bright.",
+        "eat clean and green, stay fit and lean.",
+        "early to bed, clear in the head.",
+    ];
+    const quote = quoteList.length
+            ? quoteList[Math.floor(Math.random() * quoteList.length)]
+            : null;
+    const baseMessage = String(message ?? "");
+    const fullMessage = quote ? `${baseMessage}\nAlways remember, ${quote}` : baseMessage;
+    const lines = String(fullMessage).split("\n");
+    %>
+    <% lines.forEach((line, idx) => { %>
+        <%= line %><% if (idx < lines.length - 1) { %><br/><% } %>
+    <% }) %>
+</p>
+<a class="btn btn-secondary" href="<%= href %>"><%= linkText %></a>

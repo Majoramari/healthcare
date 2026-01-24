@@ -1,8 +1,11 @@
 <% const titleText = typeof title === 'string' ? title : 'Error — Health Care'; %>
 <%- include('../partials/header', { title: titleText, currentUser }) %>
 
-<h1>Something went wrong</h1>
-<p><%= message ?? "Unexpected error." %></p>
-<a href="/">Go home</a>
+<%- include('../partials/statusPage', {
+	heading: "Oops! didn't expect you here.",
+	message: message ?? "We're sorry, but it seems like something unexpected happened. Please try again later.",
+	href: "/",
+	linkText: "Go home",
+}) %>
 
 <%- include('../partials/footer') %>

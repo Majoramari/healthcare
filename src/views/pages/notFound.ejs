@@ -1,8 +1,11 @@
 <% const title = 'Not found — Health Care'; %>
 <%- include('../partials/header', { title, currentUser }) %>
 
-<h1>404</h1>
-<p>Page not found.</p>
-<a href="/">Go home</a>
+<%- include('../partials/statusPage', {
+	heading: "404! Page not found.",
+	message: "The page you're looking for doesn't exist or has been moved.",
+	href: "/",
+	linkText: "Go home",
+}) %>
 
 <%- include('../partials/footer') %>
