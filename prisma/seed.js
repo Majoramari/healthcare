@@ -1,10 +1,13 @@
 import prisma from "../src/lib/prisma.js";
+import seedAdmin from "./seeders/admin.js";
 import seedFoodDataset from "./seeders/food.js";
 import seedBlogPosts from "./seeders/posts.js";
 import seedSymptomsDataset from "./seeders/symptoms.js";
 import seedMedicalTests from "./seeders/tests.js";
 
 const main = async () => {
+	console.log("Seeding Admin...");
+	await seedAdmin();
 	console.log("Seeding blog posts dataset...");
 	await seedBlogPosts();
 	console.log("Seeding food dataset...");
