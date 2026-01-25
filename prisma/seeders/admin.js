@@ -3,10 +3,15 @@ import prisma from "../../src/lib/prisma.js";
 
 export default async function seedAdmin() {
 	try {
-		const adminEmail = String(process.env.ADMIN_EMAIL);
-		const adminPassword = String(process.env.ADMIN_PASSWORD);
+		const adminEmail = process.env.ADMIN_EMAIL;
+		const adminPassword = process.env.ADMIN_PASSWORD;
 
-		const hashedPassword = await bcrypt.hash(adminPassword, adminPassword);
+		if (!adminEmail || !adminPassword) {
+			console.error("⚠️ Admin information is not found in environment variable.");
+			process.exit(1);
+		}
+
+		const hashedPassword = await bcrypt.hash(adminPassword, 10);
 
 		await prisma.user.upsert({
 			where: { email: adminEmail },
@@ -15,7 +20,7 @@ export default async function seedAdmin() {
 				email: adminEmail,
 				password: hashedPassword,
 				isActive: true,
-				fullName: "Admin",
+				firstName: "Admin",
 			},
 			update: {
 				role: "ADMIN",
