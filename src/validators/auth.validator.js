@@ -1,5 +1,14 @@
+/*
+  Purpose:
+  - Zod schemas for validating authentication form inputs.
+  - Used by `auth.controller.js` for signup/login.
+*/
+
 import { z } from "zod";
 
+/**
+ * Schema for validating login requests.
+ */
 export const loginSchema = z.object({
 	email: z
 		.email({ error: "This is not a valid email address" })
@@ -7,6 +16,9 @@ export const loginSchema = z.object({
 	password: z.string().min(1, { error: "Password is required" }),
 });
 
+/**
+ * Schema for validating signup requests.
+ */
 export const signupSchema = z
 	.object({
 		email: z
