@@ -10,9 +10,6 @@
  * - Lowercases
  * - Converts underscore runs to spaces
  * - Collapses whitespace
- *
- * @param {unknown} value
- * @returns {string}
  */
 export const normalizeSearchText = (value) => {
 	return String(value ?? "")
@@ -28,10 +25,6 @@ export const normalizeSearchText = (value) => {
  * Notes:
  * - Trims lines and cells.
  * - Ignores empty lines.
- * - Removes a UTF-8 BOM if present.
- *
- * @param {unknown} csvRaw
- * @returns {string[][]}
  */
 export const parseCsv = (csvRaw) => {
 	const lines = String(csvRaw ?? "")
@@ -47,9 +40,6 @@ export const parseCsv = (csvRaw) => {
 
 /**
  * Safely parses a numeric value.
- *
- * @param {unknown} value
- * @returns {number | null}
  */
 export const safeNumber = (value) => {
 	const n = Number(String(value ?? "").trim());
@@ -58,9 +48,6 @@ export const safeNumber = (value) => {
 
 /**
  * Safely parses and rounds a numeric value to an integer.
- *
- * @param {unknown} value
- * @returns {number | null}
  */
 export const safeInt = (value) => {
 	const n = safeNumber(value);
