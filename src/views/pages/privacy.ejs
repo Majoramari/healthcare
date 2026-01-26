@@ -1,0 +1,38 @@
+<%#
+  Purpose:
+  - Privacy Policy page template.
+%>
+<% const title = 'Privacy Policy — Health Care'; %>
+<%- include('../partials/header', { title, currentUser }) %>
+
+<h1>Privacy Policy</h1>
+
+<div class="card app-card">
+    <div class="card-body">
+        <p class="muted">Last updated: January 25, 2026</p>
+
+        <h3>1. Demo App (Don’t Enter Real Data)</h3>
+        <p>
+            HealthCare is a demo project. Do not enter real personal, medical, or financial information.
+        </p>
+
+        <h3>2. What We Store</h3>
+        <p>
+            We may store the information you submit (such as email, profile details, and logs). Passwords are
+            stored as hashes.
+        </p>
+
+        <h3>3. Cookies / Sessions</h3>
+        <p>
+            We use a session cookie to keep you logged in and to support core functionality.
+        </p>
+
+        <h3>4. Security, Deletion, Contact</h3>
+        <p>
+            This demo does not guarantee secure storage and data may be visible to administrators. You can delete
+            your account from your profile (if available). If you have questions, please contact our group.
+        </p>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

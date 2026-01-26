@@ -1,0 +1,42 @@
+<%#
+  Purpose:
+  - Terms of Service page template.
+%>
+<% const title = 'Terms of Service — Health Care'; %>
+<%- include('../partials/header', { title, currentUser }) %>
+
+<h1>Terms of Service</h1>
+
+<div class="card app-card">
+    <div class="card-body">
+        <p class="muted">Last updated: January 25, 2026</p>
+
+        <h3>1. Agreement to these Terms</h3>
+        <p>
+            By accessing or using HealthCare (the "Service"), you agree to be bound by these Terms of Service
+            ("Terms"). If you do not agree, do not use the Service.
+        </p>
+
+        <h3>2. Important Disclaimer (Not Medical Advice)</h3>
+        <p>
+            The Service is provided for informational and educational purposes only. It is not a substitute for
+            professional medical advice, diagnosis, or treatment. Always seek the advice of a qualified health
+            provider with any questions you may have regarding a medical condition.
+        </p>
+
+        <h3>3. Eligibility and Accounts</h3>
+        <p>
+            This Service is a demo project and is not designed for storing sensitive data. Do not enter real
+            personal, medical, or financial information. Passwords are stored as hashes, but other information you
+            submit may not be securely stored and may be visible to administrators. Any information you submit may
+            be deleted at any time.
+        </p>
+
+        <h3>4. Contact</h3>
+        <p>
+            If you have questions about these Terms, please contact our group.
+        </p>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
