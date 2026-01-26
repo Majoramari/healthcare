@@ -18,6 +18,12 @@ enum Gender {
   FEMALE
 }
 
+enum RangeStatus {
+  LOW
+  NORMAL
+  HIGH
+}
+
 model User {
   id       String @id @default(uuid())
   email    String @unique
@@ -35,6 +41,7 @@ model User {
 
   diseaseRecords DiseaseRecord[]
   calorieLogs    CalorieLog[]
+  medicalTestRecords MedicalTestRecord[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -71,6 +78,25 @@ model Disease {
   diseaseSymptoms DiseaseSymptom[]
 
   @@index([name])
+}
+
+model MedicalTestRecord {
+  id       String @id @default(uuid())
+  userId   String
+
+  testName String
+  unit     String
+  value    Float
+  low      Float
+  high     Float
+  status   RangeStatus
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
 }
 
 model DiseaseSymptom {
