@@ -1,0 +1,54 @@
+<%#
+  Purpose:
+  - Admin page to view users and toggle active/inactive status.
+%>
+<% const title = 'Manage Users — Health Care'; %>
+<%- include('../../partials/header', { title, currentUser }) %>
+
+<h3>Admin — Users</h3>
+
+<div class="card app-card">
+    <div class="card-body">
+        <h4>Users</h4>
+
+        <% if (error) { %>
+            <div class="toast toast--error"><%= error %></div>
+        <% } %>
+        <% if (notice) { %>
+            <div class="toast" data-autodismiss="true"><%= notice %></div>
+        <% } %>
+
+        <% if (Array.isArray(users) && users.length) { %>
+            <div class="calories-log-list">
+                <% users.forEach((u) => { %>
+                    <div class="calories-log-item">
+                        <div>
+                            <strong><%= u.email %></strong>
+                            <div class="muted">Role: <%= u.role %></div>
+                        </div>
+                        <div class="muted"><%= u.isActive ? 'Active' : 'Inactive' %></div>
+                        <div>
+                            <% if (u.role === 'ADMIN') { %>
+                                <span class="muted">Admin</span>
+                            <% } else { %>
+                                <form method="post" action="/admin/users/<%= u.id %>/status"
+                                      data-confirm="Change user status?">
+                                    <input type="hidden" name="isActive" value="<%= u.isActive ? 'false' : 'true' %>"/>
+                                    <button type="submit" class="btn <%= u.isActive ? 'btn-danger' : 'btn-primary' %>">
+                                        <%= u.isActive ? 'Deactivate' : 'Activate' %>
+                                    </button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="muted">No users found.</p>
+        <% } %>
+    </div>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+
+<%- include('../../partials/footer') %>

@@ -1,0 +1,74 @@
+<%#
+  Purpose:
+  - Admin page to create and manage blog posts.
+%>
+<% const title = 'Manage Posts — Health Care'; %>
+<%- include('../../partials/header', { title, currentUser }) %>
+
+<h3>Admin — Posts</h3>
+
+<div class="card app-card">
+    <div class="card-body">
+        <h4>Create a new post</h4>
+        <p class="muted">Add a title and either upload an image or paste an image URL.</p>
+
+        <% if (error) { %>
+            <div class="toast toast--error"><%= error %></div>
+        <% } %>
+        <% if (notice) { %>
+            <div class="toast" data-autodismiss="true"><%= notice %></div>
+        <% } %>
+
+        <form class="form" method="post" action="/admin/posts" enctype="multipart/form-data">
+            <div class="field">
+                <label for="adminPostTitle">Title</label>
+                <input id="adminPostTitle" name="title" type="text" required placeholder="Post title"/>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="adminPostImage">Upload image</label>
+                    <input id="adminPostImage" class="file-input" name="image" type="file" accept="image/*"/>
+                </div>
+
+                <div class="field">
+                    <label for="adminPostImageUrl">Or image URL</label>
+                    <input id="adminPostImageUrl" name="imageUrl" type="text" placeholder="https://..."/>
+                </div>
+            </div>
+
+            <div class="step-actions">
+                <button type="submit" class="btn btn-primary">Post</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card app-card">
+    <div class="card-body">
+        <h4>Existing posts</h4>
+
+        <% if (Array.isArray(posts) && posts.length) { %>
+            <div class="grid">
+                <% posts.forEach((post) => { %>
+                    <div class="card admin-post-card">
+                        <img src="<%= post.imageUrl %>" alt="<%= post.title %>"/>
+                        <div class="card-body admin-post-card-body">
+                            <h3><%= post.title %></h3>
+                            <form class="admin-post-delete" method="post" action="/admin/posts/<%= post.id %>/delete"
+                                  data-confirm="Delete this post?">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="muted">No posts yet.</p>
+        <% } %>
+    </div>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+
+<%- include('../../partials/footer') %>
