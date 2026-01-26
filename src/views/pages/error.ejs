@@ -1,11 +1,16 @@
+<%#
+  Purpose:
+  - Generic 500 error page template.
+  - Uses the shared statusPage partial.
+%>
 <% const titleText = typeof title === 'string' ? title : 'Error — Health Care'; %>
 <%- include('../partials/header', { title: titleText, currentUser }) %>
 
 <%- include('../partials/statusPage', {
-	heading: "Oops! didn't expect you here.",
-	message: message ?? "We're sorry, but it seems like something unexpected happened. Please try again later.",
-	href: "/",
-	linkText: "Go home",
+heading: "Oops! didn't expect you here.",
+message: message ?? "We're sorry, but it seems like something unexpected happened. Please try again later.",
+href: "/",
+linkText: "Go home",
 }) %>
 
 <%- include('../partials/footer') %>

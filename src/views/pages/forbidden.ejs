@@ -1,0 +1,17 @@
+<%#
+  Purpose:
+  - 403 forbidden page template.
+  - Uses the shared statusPage partial.
+%>
+<% const titleText = typeof title === 'string' ? title : 'Forbidden — Health Care'; %>
+<%- include('../partials/header', { title: titleText, currentUser }) %>
+
+
+<%- include('../partials/statusPage', {
+heading: "403! Access denied.",
+message: "You're not allowed to visit this page.",
+href: "/",
+linkText: "Go home",
+}) %>
+
+<%- include('../partials/footer') %>

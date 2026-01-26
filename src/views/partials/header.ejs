@@ -1,3 +1,9 @@
+<%#
+  Purpose:
+  - Shared HTML document header + navigation.
+  - Opens <main> (closed in partials/footer.ejs).
+%>
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,7 +12,8 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title><%= typeof title === 'string' ? title : 'Health Care' %></title>
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/styles/app.css">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
 </head>
 <body>
 
@@ -18,27 +25,34 @@
         </a>
 
         <ul class="nav-menu">
-            <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
-
             <% if (currentUser) { %>
-                <% if (currentUser.role !== "ADMIN") { %>
+                <% if (currentUser.role === "ADMIN") { %>
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="/admin/posts" class="nav-link">Posts</a></li>
+                    <li class="nav-item"><a href="/admin/users" class="nav-link">Users</a></li>
+                    <li class="nav-item">
+                        <form method="post" action="/logout">
+                            <button type="submit" class="btn btn-secondary nav-logout-btn">Logout</button>
+                        </form>
+                    </li>
+                <% } else { %>
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
                     <li class="nav-item"><a href="/calories" class="nav-link">Calories</a></li>
                     <li class="nav-item"><a href="/symptoms" class="nav-link">Symptoms</a></li>
                     <li class="nav-item"><a href="/analysis" class="nav-link">Medical Analysis</a></li>
                     <li class="nav-item">
-                        <a href="/profile" class="nav-action-icon" aria-label="Profile" title="Profile">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                                <circle cx="12" cy="7" r="4" />
+                        <a href="/profile" class="nav-action-icon" title="Profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" focusable="false">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
                             </svg>
                         </a>
                     </li>
                 <% } %>
-
-                <% if (currentUser.role === "ADMIN") { %>
-                    <li class="nav-item"><a href="/admin" class="nav-link">Admin</a></li>
-                <% } %>
             <% } else { %>
+                <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
                 <li class="nav-item"><a href="/login" class="nav-link">Login</a></li>
                 <li class="nav-item"><a href="/signup" class="nav-link">Sign up</a></li>
             <% } %>
