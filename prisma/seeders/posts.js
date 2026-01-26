@@ -1,10 +1,31 @@
-import prisma from "../../src/lib/prisma.js";
+/*
+  Purpose:
+  - Seeds demo blog posts with images from `public/assets`.
+  - Uploads images to Cloudinary and stores the resulting URLs/IDs in the database.
+*/
+
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import cloudinary from "../../src/lib/cloudinary.js";
+import cloudinary, {
+	isCloudinaryConfigured,
+} from "../../src/lib/cloudinary.js";
+import prisma from "../../src/lib/prisma.js";
 
+/**
+ * Seeds blog posts.
+ *
+ * Note:
+ * - Requires Cloudinary to be configured.
+ */
 export default async function seedBlogPosts() {
 	try {
+		if (!isCloudinaryConfigured) {
+			console.log(
+				"Skipped seeding blog posts dataset (Cloudinary is not configured).",
+			);
+			return;
+		}
+
 		const __filename = fileURLToPath(import.meta.url);
 		const __dirname = path.dirname(__filename);
 		const assetsDir = path.join(__dirname, "..", "..", "public", "assets");

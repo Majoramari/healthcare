@@ -1,5 +1,14 @@
+/*
+  Purpose:
+  - Seeds a reference list of common medical tests and their normal ranges.
+  - Uses upserts so it can be safely re-run.
+*/
+
 import prisma from "../../src/lib/prisma.js";
 
+/**
+ * Seeds medical tests and their reference ranges.
+ */
 export default async function seedMedicalTests() {
 	try {
 		const tests = [

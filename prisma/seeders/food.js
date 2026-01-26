@@ -1,3 +1,9 @@
+/*
+  Purpose:
+  - Seeds the food dataset from `public/datasets/food.csv`.
+  - Parses CSV rows into Prisma `Food` records with normalized search fields.
+*/
+
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import prisma from "../../src/lib/prisma.js";
@@ -8,6 +14,11 @@ import {
 	safeNumber,
 } from "../../src/utils/index.js";
 
+/**
+ * Seeds the food dataset.
+ *
+ * This seeder is designed to be idempotent via `skipDuplicates`.
+ */
 export default async function seedFoodDataset() {
 	try {
 		const datasetPath = join(process.cwd(), "public", "datasets", "food.csv");

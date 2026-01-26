@@ -1,11 +1,25 @@
+/*
+  Purpose:
+  - Seeds diseases, symptoms, and disease-symptom weights from `public/datasets/symptoms.csv`.
+  - Builds normalized symptom names for better search.
+*/
+
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import prisma from "../../src/lib/prisma.js";
 import { normalizeSearchText, parseCsv } from "../../src/utils/index.js";
 
+/**
+ * Seeds diseases, symptoms, and their linking table.
+ */
 export default async function seedSymptomsDataset() {
 	try {
-		const datasetPath = join(process.cwd(), "public", "datasets", "food.csv");
+		const datasetPath = join(
+			process.cwd(),
+			"public",
+			"datasets",
+			"symptoms.csv",
+		);
 		if (!existsSync(datasetPath)) {
 			console.log("Skipped seeding symptom dataset (dataset file not found).");
 			return;
@@ -32,8 +46,8 @@ export default async function seedSymptomsDataset() {
 			for (const symptomCell of row.slice(1)) {
 				const symptomName = String(symptomCell ?? "")
 					.trim()
-					.replace(/_+/g, "")
-					.replace(/\s+/g, "");
+					.replace(/_+/g, " ")
+					.replace(/\s+/g, " ");
 				if (!symptomName) {
 					continue;
 				}

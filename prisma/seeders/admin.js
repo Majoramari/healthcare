@@ -1,13 +1,28 @@
+/*
+  Purpose:
+  - Seeds (or updates) the initial admin user.
+  - Reads admin credentials from environment variables. (.env)
+*/
+
 import bcrypt from "bcrypt";
 import prisma from "../../src/lib/prisma.js";
 
+/**
+ * Creates or updates the admin user.
+ *
+ * Requires:
+ * - `ADMIN_EMAIL`
+ * - `ADMIN_PASSWORD`
+ */
 export default async function seedAdmin() {
 	try {
 		const adminEmail = process.env.ADMIN_EMAIL;
 		const adminPassword = process.env.ADMIN_PASSWORD;
 
 		if (!adminEmail || !adminPassword) {
-			console.error("⚠️ Admin information is not found in environment variable.");
+			console.error(
+				"⚠️ Admin information is not found in environment variable.",
+			);
 			process.exit(1);
 		}
 
