@@ -1,3 +1,10 @@
+/*
+  Purpose:
+  - Application entrypoint.
+  - Configures the Express server, global middleware, EJS view engine, static assets, and route registration.
+  - Provides global 404 and error handlers.
+*/
+
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
@@ -12,7 +19,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 // HTTP request logger
-app.use(morgan("dev"));
+app.use(morgan(env.NODE_ENV === "production" ? "combined" : "dev"));
 
 // Parse HTML form posts and JSON.
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
@@ -33,27 +40,35 @@ app.use(
 	}),
 );
 
-// TODO: Check if its correct, Make the logged-in user available to all EJS templates
+/**
+ * Attaches the current session user to the EJS render context.
+ *
+ * Note:
+ * - `requireUser` also sets `res.locals.currentUser` to a richer object for authenticated pages.
+ */
 app.use((req, res, next) => {
 	res.locals.currentUser = req.session?.user;
 	return next();
 });
 
-// Views (EJS templates)
+// This let you use (Ejs) some kind of HTML like language in javascript
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 // Static assets (Css/Js/Images).
 app.use(express.static(path.join(__dirname, "..", "public")));
 
+// register all routes (it should be above 404 and error handler)
 app.use("/", routes);
 
-// 404 not found
+// 404 not found page
 app.use((_req, res) => {
 	return res.status(404).render("pages/notFound");
 });
 
-// Error handler
+/**
+ * Global Express error handler.
+ */
 app.use((err, _req, res, _next) => {
 	console.error(err);
 	return res.status(500).render("pages/error", {
