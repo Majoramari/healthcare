@@ -1,3 +1,11 @@
+<%#
+  pages/profileEdit.ejs
+
+  Purpose:
+  - Profile edit page template.
+  - Allows the current user to update profile fields.
+%>
+
 <% const title = 'Edit Profile — Health Care'; %>
 <%- include('../partials/header', { title, currentUser }) %>
 
@@ -27,15 +35,14 @@
                     </div>
                     <div class="field">
                         <label>Gender</label>
-                        <div class="segmented" role="radiogroup" aria-label="Gender">
+                        <div class="segmented" role="radiogroup">
                             <input id="editGenderMale" type="radio" name="gender"
                                    value="male" <%= user.gender === 'MALE' ? 'checked' : '' %> />
-                            <label for="editGenderMale"><span class="segmented-icon"
-                                                              aria-hidden="true">♂</span>Male</label>
+                            <label for="editGenderMale"><span class="segmented-icon">♂</span>Male</label>
 
                             <input id="editGenderFemale" type="radio" name="gender"
                                    value="female" <%= user.gender === 'FEMALE' ? 'checked' : '' %> />
-                            <label for="editGenderFemale"><span class="segmented-icon" aria-hidden="true">♀</span>Female</label>
+                            <label for="editGenderFemale"><span class="segmented-icon">♀</span>Female</label>
                         </div>
                     </div>
                 </div>
@@ -60,7 +67,7 @@
             </form>
         </div>
 
-        <div class="auth-visual" aria-hidden="true">
+        <div class="auth-visual">
             <img src="/assets/login_sider.png" alt="" class="auth-image"/>
         </div>
     </div>

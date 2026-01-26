@@ -1,4 +1,14 @@
+<%#
+  pages/profile.ejs
+
+  Purpose:
+  - Profile page template for the logged-in user.
+  - Displays user info and recent records/logs, and provides account deletion UI.
+%>
+
 <% const title = 'Profile — Health Care'; %>
+<% const displayGender = user.gender ? `${String(user.gender).charAt(0).toUpperCase()}${String(user.gender).slice(1).toLowerCase()}` : ''; %>
+<% const formatDateTime = (value) => new Date(value).toLocaleString(); %>
 <%- include('../partials/header', { title, currentUser }) %>
 
 <h3>Welcome, <span class="profile-username"><%= user.firstName %>!</span></h3>
@@ -9,7 +19,7 @@
         <p><strong>Name:</strong> <%= `${user.firstName} ${user.lastName}` %></p>
         <p><strong>Age:</strong> <%= user.age %></p>
         <p>
-            <strong>Gender:</strong> <%= user.gender ? user.gender.toString().charAt(0).toUpperCase() + user.gender.toString().slice(1).toLowerCase() : '' %>
+            <strong>Gender:</strong> <%= displayGender %>
         </p>
         <p><strong>Height:</strong> <%= user.heightCm %> (cm)</p>
         <p><strong>Weight:</strong> <%= user.weightKg %> (kg)</p>
@@ -28,8 +38,99 @@
     </div>
 </div>
 
+<div class="card profile-card profile-bmr-card">
+	<div class="card-body profile-card-body">
+		<h4>Your daily calorie estimate</h4>
+		<% if (dailyCalorieNeedsBmr !== null) { %>
+			<p class="profile-bmr-value"><strong><%= dailyCalorieNeedsBmr %></strong> kcal/day</p>
+			<p class="muted">Estimated calories your body burns at rest (BMR), based on your profile.</p>
+		<% } else { %>
+			<p class="muted">Add your age, gender, height, and weight to see your estimate.</p>
+			<a class="btn btn-secondary" href="/profile/edit">Update profile</a>
+		<% } %>
+	</div>
+</div>
+
+<div class="card calories-logs profile-card">
+    <div class="card-body">
+        <h4>Recent disease records</h4>
+        <% if (Array.isArray(user.diseaseRecords) && user.diseaseRecords.length) { %>
+            <div class="calories-log-list">
+                <% user.diseaseRecords.forEach((rec) => { %>
+                    <div class="calories-log-row" data-delete-url="/api/disease-records/<%= rec.id %>">
+                        <div class="calories-log-item swipe-delete-item">
+                            <div>
+                                <strong><%= rec.diseaseName %></strong>
+                                <% if (Array.isArray(rec.symptoms) && rec.symptoms.length) { %>
+                                    <div class="muted"><%= rec.symptoms.join(', ') %></div>
+                                <% } %>
+                            </div>
+                            <div class="muted"><%= new Date(rec.createdAt).toLocaleString() %></div>
+                            <div><strong><%= rec.probability %></strong>%</div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="muted">No disease records yet.</p>
+        <% } %>
+    </div>
+</div>
+
+<div class="card calories-logs profile-card">
+    <div class="card-body">
+        <h4>Recent calorie logs</h4>
+        <% if (Array.isArray(user.calorieLogs) && user.calorieLogs.length) { %>
+            <div class="calories-log-list">
+                <% user.calorieLogs.forEach((log) => { %>
+					<div class="calories-log-row" data-delete-url="/api/calorie-logs/<%= log.id %>">
+						<div class="calories-log-item swipe-delete-item">
+							<div>
+								<strong><%= log.foodName %></strong>
+								<span class="muted"> x <%= log.quantity %></span>
+							</div>
+							<div class="muted"><%= formatDateTime(log.date) %></div>
+							<div><strong><%= log.calories %></strong> kcal</div>
+						</div>
+					</div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="muted">No calorie logs yet.</p>
+        <% } %>
+    </div>
+</div>
+
+<div class="card calories-logs profile-card">
+    <div class="card-body">
+        <h4>Recent medical tests</h4>
+        <% if (Array.isArray(user.medicalTestRecords) && user.medicalTestRecords.length) { %>
+            <div class="calories-log-list">
+                <% user.medicalTestRecords.forEach((r) => { %>
+                    <div class="calories-log-row" data-delete-url="/api/medical-test-records/<%= r.id %>">
+                        <div class="calories-log-item swipe-delete-item">
+                            <div>
+                                <strong><%= r.testName %></strong>
+                                <div class="muted">Range: <%= r.low %> – <%= r.high %> <%= r.unit %></div>
+                            </div>
+                            <div class="muted"><%= new Date(r.createdAt).toLocaleString() %></div>
+                            <div>
+                                <strong><%= r.value %></strong>
+                                <span class="muted"><%= ` ${r.unit}` %></span>
+                                <span class="badge badge--<%= String(r.status ?? '').toLowerCase() %>"><%= r.status %></span>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="muted">No medical test records yet.</p>
+        <% } %>
+    </div>
+</div>
+
 <div id="deleteAccountModal" class="modal-overlay" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteAccountTitle">
+    <div class="modal-dialog" role="dialog">
         <h3 id="deleteAccountTitle" class="modal-title">Delete account</h3>
         <p class="modal-text">Are you sure you want to delete your account? This action cannot be undone.</p>
         <div class="modal-actions">
