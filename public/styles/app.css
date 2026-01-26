@@ -1,0 +1,28 @@
+/*
+  Purpose:
+  - Single CSS entrypoint loaded by the app.
+  - Uses CSS cascade layers so styling order is predictable as the app grows.
+
+  Layer order (lowest to highest priority):
+  - tokens      (design tokens / variables)
+  - reset       (base element styling + normalization)
+  - layout      (global structure: header/main/footer)
+  - components  (reusable UI components)
+  - pages       (page-specific rules)
+  - responsive  (responsive overrides)
+
+  Notes:
+  - Keep this file small.
+  - Add new styling to the appropriate module.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap");
+
+@import url("/styles/tokens.css");
+@import url("/styles/reset.css");
+@import url("/styles/layout.css");
+@import url("/styles/components.css");
+@import url("/styles/pages.css");
+@import url("/styles/responsive.css");
+
+@layer tokens, reset, layout, components, pages, responsive;

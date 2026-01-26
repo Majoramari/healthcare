@@ -1,0 +1,60 @@
+/*
+  Purpose:
+  - Responsive rules and breakpoints.
+
+  Layer:
+  - responsive
+
+  Notes:
+  - Keep all responsive overrides here to make them easy to find.
+*/
+
+@layer responsive {
+	@media (max-width: 900px) {
+		main {
+			padding: 3.2rem 2.4rem;
+		}
+
+		nav {
+			padding: 1.6rem 2.4rem;
+		}
+
+		footer {
+			padding: 2rem 2.4rem;
+		}
+
+		.hero {
+			grid-template-columns: 1fr;
+			padding: 1rem 0 4rem;
+		}
+
+		.hero-image img {
+			margin-left: 0;
+			max-width: 52rem;
+		}
+
+		.services-grid,
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 600px) {
+		h1 {
+			font-size: 4rem;
+		}
+
+		h2 {
+			font-size: 3.2rem;
+		}
+
+		.services-grid,
+		.grid {
+			grid-template-columns: 1fr;
+		}
+
+		.calories-log-item {
+			grid-template-columns: 1fr;
+		}
+	}
+}

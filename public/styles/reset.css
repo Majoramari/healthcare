@@ -1,0 +1,204 @@
+/*
+  reset.css
+
+  Purpose:
+  - Minimal reset + base element styles.
+  - Typography defaults.
+  - Global focus styles and native control normalization.
+
+  Layer:
+  - reset
+
+  Notes:
+  - Keep selectors broad and predictable.
+  - Component and page-specific rules belong in their respective modules.
+*/
+
+@layer reset {
+	/* Reset & Base */
+	*,
+	*::before,
+	*::after {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html {
+		font-size: 62.5%;
+	}
+
+	body {
+		font-family: "Inter", sans-serif;
+		font-size: 1.6rem;
+		color: var(--text);
+		background-color: var(--background);
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	h1 {
+		font-size: 5.6rem;
+		font-weight: 700;
+		line-height: 1.1;
+	}
+
+	h2 {
+		font-size: 4.2rem;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	h3 {
+		font-size: 3.2rem;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	h4 {
+		font-size: 2.4rem;
+		font-weight: 700;
+	}
+
+	p {
+		line-height: 1.8;
+	}
+
+	ul {
+		list-style: none;
+	}
+
+	a {
+		text-decoration: none;
+		color: inherit;
+		transition: all 0.3s ease;
+	}
+
+	img {
+		max-width: 100%;
+		display: block;
+	}
+
+	button {
+		font: inherit;
+		cursor: pointer;
+		border: none;
+		background: none;
+	}
+
+	input,
+	textarea {
+		font: inherit;
+		color: inherit;
+	}
+
+	/* Focus styles */
+	/*
+  Global focus treatment:
+  - Links/buttons keep a classic outline for accessibility.
+  - Inputs/textareas/selects use a border + soft glow (like the auth page inputs).
+  This is global so every form in the app feels consistent.
+*/
+	a:focus-visible,
+	button:focus-visible {
+		outline: 0.2rem solid var(--primary);
+		outline-offset: 0.2rem;
+	}
+
+	input:focus,
+	textarea:focus,
+	select:focus {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 0.4rem rgb(83 188 113 / 0.18);
+		outline: none;
+	}
+
+	input:focus-visible,
+	textarea:focus-visible,
+	select:focus-visible {
+		border-color: var(--primary);
+		box-shadow: 0 0 0 0.4rem rgb(83 188 113 / 0.18);
+		outline: none;
+	}
+
+	/*
+  Custom checkbox:
+  We don't rely on accent-color here because some browsers still render a dark/black
+  checkmark. This approach guarantees:
+  - checked background = --primary
+  - checkmark color     = --background
+*/
+	input[type="checkbox"] {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 1.8rem;
+		height: 1.8rem;
+		border-radius: 0.5rem;
+		border: 0.1rem solid rgb(11 13 11 / 0.25);
+		background-color: #ffffff;
+		position: relative;
+		display: inline-block;
+	}
+
+	input[type="checkbox"]::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		top: 48%;
+		width: 0.5rem;
+		height: 0.95rem;
+		border: solid currentColor;
+		border-width: 0 0.22rem 0.22rem 0;
+		transform: translate(-50%, -50%) rotate(45deg) scale(0);
+		transition: transform 0.12s ease;
+	}
+
+	input[type="checkbox"]:checked {
+		background-color: var(--primary);
+		border-color: var(--primary);
+		color: var(--background);
+	}
+
+	input[type="checkbox"]:checked::after {
+		transform: translate(-50%, -50%) rotate(45deg) scale(1);
+	}
+
+	/*
+  Custom radio:
+  A simple filled dot so it matches the theme. Used in the segmented control.
+*/
+	input[type="radio"] {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 1.8rem;
+		height: 1.8rem;
+		border-radius: 50%;
+		border: 0.1rem solid rgb(11 13 11 / 0.25);
+		background-color: #ffffff;
+		position: relative;
+		display: inline-block;
+	}
+
+	input[type="radio"]::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 0.8rem;
+		height: 0.8rem;
+		border-radius: 50%;
+		background-color: var(--primary);
+		transform: translate(-50%, -50%) scale(0);
+		transition: transform 0.12s ease;
+	}
+
+	input[type="radio"]:checked::after {
+		transform: translate(-50%, -50%) scale(1);
+	}
+
+	::selection {
+		background-color: var(--primary);
+		color: var(--background);
+	}
+}

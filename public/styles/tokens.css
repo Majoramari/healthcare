@@ -1,0 +1,23 @@
+/*
+  Purpose:
+  - Global design tokens (colors, radii, etc.) used across the app.
+  - Central place for theme values used by all other layers.
+
+  Notes:
+  - Prefer using these CSS custom properties instead of hard-coded values.
+*/
+
+@layer tokens {
+	:root {
+		--text: #0b0d0b;
+		--background: #f6faf8;
+		--primary: #53bc71;
+		--secondary: #8ee4a6;
+		--accent: #92e3a9;
+
+		--radius-sm: 1.2rem;
+		--radius-md: 1.6rem;
+		--radius-lg: 2rem;
+		--radius-pill: 9999px;
+	}
+}
