@@ -1,11 +1,22 @@
+/*
+  Purpose:
+  - Authentication controller for signup/login/logout.
+  - Performs input validation, password hashing, and session user creation.
+*/
+
 import bcrypt from "bcrypt";
 import prisma from "../lib/prisma.js";
+import { getQueryString } from "../utils/index.js";
 import { loginSchema, signupSchema } from "../validators/auth.validator.js";
 
-// Only allow redirects to local paths.
+/**
+ * Computes a safe post-auth redirect path.
+ *
+ * This prevents open redirects by only allowing a local path beginning with `/`.
+ */
 function safeRedirect(req) {
-	const next = req.query?.next;
-	if (typeof next !== "string") {
+	const next = getQueryString(req, "next");
+	if (!next) {
 		return "/";
 	}
 	if (!next.startsWith("/")) {
@@ -14,20 +25,32 @@ function safeRedirect(req) {
 	return next;
 }
 
+function renderLoginError(req, res, error, email) {
+	return res.status(400).render("pages/auth/login", {
+		error,
+		values: { email },
+		next: safeRedirect(req),
+	});
+}
+
 const authController = {
-	// Render signup page.
-	getSignup(_req, res) {
+	/**
+	 * Renders the signup page.
+	 */
+	signupPage(_req, res) {
 		return res.render("pages/auth/signup", { error: null, values: {} });
 	},
 
-	// Check if email exist
+	/**
+	 * Checks if an email address is already in use.
+	 */
 	async checkEmail(req, res) {
-		const emailRaw = req.query?.email;
-		if (typeof emailRaw !== "string") {
+		const emailRaw = getQueryString(req, "email", { trim: true });
+		if (emailRaw === null) {
 			return res.status(400).json({ available: false });
 		}
 
-		const email = emailRaw.trim().toLowerCase();
+		const email = emailRaw.toLowerCase();
 		if (!email) {
 			return res.status(400).json({ available: false });
 		}
@@ -36,7 +59,14 @@ const authController = {
 		return res.json({ available: !existing });
 	},
 
-	// Create a new user account.
+	/**
+	 * Creates a new user account.
+	 *
+	 * - Validates input with Zod.
+	 * - Hashes the password.
+	 * - Creates the user record.
+	 * - Establishes a session.
+	 */
 	async postSignup(req, res) {
 		const parsed = signupSchema.safeParse(req.body);
 		if (!parsed.success) {
@@ -99,50 +129,64 @@ const authController = {
 		return res.redirect(safeRedirect(req));
 	},
 
-	// Render login page.
-	getLogin(req, res) {
+	/**
+	 * Renders the login page.
+	 *
+	 * @param {import("express").Request} req
+	 * @param {import("express").Response} res
+	 */
+	loginPage(req, res) {
+		const error = getQueryString(req, "error", { trim: true });
 		return res.render("pages/auth/login", {
-			error: null,
+			error: error ? error : null,
 			values: { email: "" },
 			next: safeRedirect(req),
 		});
 	},
 
+	/**
+	 * Authenticates an existing user.
+	 *
+	 * - Validates input with Zod.
+	 * - Checks password hash.
+	 * - Establishes a session.
+	 */
 	async postLogin(req, res) {
 		const parsed = loginSchema.safeParse(req.body);
 		if (!parsed.success) {
 			const message = parsed.error.issues?.[0]?.message ?? "Invalid login data";
-			return res.status(400).render("pages/auth/login", {
-				error: message,
-				values: { email: req.body?.email ?? "" },
-				next: safeRedirect(req),
-			});
+			return renderLoginError(req, res, message, req.body?.email ?? "");
 		}
 
 		const user = await prisma.user.findUnique({
 			where: { email: parsed.data.email },
 		});
 		if (!user) {
-			return res.status(400).render("pages/auth/login", {
-				error: "Invalid email or password",
-				values: { email: parsed.data.email },
-				next: safeRedirect(req),
-			});
+			return renderLoginError(
+				req,
+				res,
+				"Invalid email or password",
+				parsed.data.email,
+			);
 		}
 
 		const ok = await bcrypt.compare(parsed.data.password, user.password);
 		if (!ok) {
-			return res.status(400).render("pages/auth/login", {
-				error: "Invalid email or password",
-				values: { email: parsed.data.email },
-				next: safeRedirect(req),
-			});
+			return renderLoginError(
+				req,
+				res,
+				"Invalid email or password",
+				parsed.data.email,
+			);
 		}
 
 		req.session.user = { id: user.id, email: user.email, role: user.role };
 		return res.redirect(safeRedirect(req));
 	},
 
+	/**
+	 * Destroys the current session and clears the session cookie.
+	 */
 	postLogout(req, res) {
 		req.session.destroy(() => {
 			res.clearCookie("connect.sid");

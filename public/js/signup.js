@@ -1,21 +1,43 @@
+/*
+  Purpose:
+  - Client-side enhancements for the signup page.
+  - Implements a two-step signup form with client-side validation and email availability check.
+  - Auto-dismisses server-rendered toasts.
+*/
+
+import { autoDismissToasts, pushToast } from "./lib/toast.js";
+
 const form = document.getElementById("signupForm");
 const stepAccount = document.getElementById("signupStepAccount");
 const stepProfile = document.getElementById("signupStepProfile");
 const nextBtn = document.getElementById("nextStepButton");
 const prevBtn = document.getElementById("previousStepButton");
-const toast = document.getElementById("signupToast");
 
-if (form && stepAccount && stepProfile && nextBtn && prevBtn && toast) {
+autoDismissToasts({
+	selector: ".toast",
+	delayMs: 3000,
+	errorDelayMs: 4500,
+	fadeMs: 250,
+	removeQueryParams: ["notice", "error"],
+});
+
+if (form && stepAccount && stepProfile && nextBtn && prevBtn) {
+	/**
+	 * Displays an error toast.
+	 */
 	function showToast(message) {
-		toast.textContent = String(message ?? "");
-		toast.hidden = false;
-		window.clearTimeout(toast.__hideTimer);
-		toast.__hideTimer = window.setTimeout(() => {
-			toast.hidden = true;
-		}, 3500);
+		pushToast({ message, variant: "error" });
 	}
 
+	/**
+	 * Locks the overall form height to the max height of any step.
+	 *
+	 * This prevents layout jump when toggling steps.
+	 */
 	function lockFormHeight() {
+		/**
+		 * Measures a step's rendered height by cloning it off-screen.
+		 */
 		function measureStep(stepEl) {
 			const clone = stepEl.cloneNode(true);
 			clone.removeAttribute("id");
@@ -45,25 +67,36 @@ if (form && stepAccount && stepProfile && nextBtn && prevBtn && toast) {
 		}
 	}
 
+	/**
+	 * Switches between the account and profile steps.
+	 */
 	function setActiveStep(name) {
 		const isAccount = name === "account";
 		stepAccount.classList.toggle("is-active", isAccount);
 		stepProfile.classList.toggle("is-active", !isAccount);
-		toast.hidden = true;
 	}
 
 	requestAnimationFrame(() => {
 		lockFormHeight();
 	});
 
+	/**
+	 * Re-measures layout after assets load.
+	 */
 	window.addEventListener("load", () => {
 		lockFormHeight();
 	});
 
+	/**
+	 * Keeps min-height correct on window resize.
+	 */
 	window.addEventListener("resize", () => {
 		lockFormHeight();
 	});
 
+	/**
+	 * Validates the first step (account credentials + legal acceptance).
+	 */
 	function validateAccount() {
 		const email = stepAccount.querySelector('input[name="email"]');
 		const password = stepAccount.querySelector('input[name="password"]');
@@ -141,6 +174,9 @@ if (form && stepAccount && stepProfile && nextBtn && prevBtn && toast) {
 		return true;
 	}
 
+	/**
+	 * Calls the server to check whether the email is available.
+	 */
 	async function validateEmailAvailable() {
 		const email = stepAccount.querySelector('input[name="email"]');
 		if (!email) {
@@ -171,6 +207,9 @@ if (form && stepAccount && stepProfile && nextBtn && prevBtn && toast) {
 		return true;
 	}
 
+	/**
+	 * Advances to the profile step if account validation passes.
+	 */
 	nextBtn.addEventListener("click", async () => {
 		if (!validateAccount()) {
 			return;
@@ -188,6 +227,9 @@ if (form && stepAccount && stepProfile && nextBtn && prevBtn && toast) {
 		}
 	});
 
+	/**
+	 * Navigates back to the account step.
+	 */
 	prevBtn.addEventListener("click", () => {
 		setActiveStep("account");
 		const firstAccountInput = stepAccount.querySelector(
@@ -198,13 +240,16 @@ if (form && stepAccount && stepProfile && nextBtn && prevBtn && toast) {
 		}
 	});
 
-	form.addEventListener("submit", async (evt) => {
+	/**
+	 * Prevents submitting from the account step; moves to profile step instead.
+	 */
+	form.addEventListener("submit", async (event) => {
 		const isSubmittingFromAccount = stepAccount.classList.contains("is-active");
 		if (!isSubmittingFromAccount) {
 			return;
 		}
 
-		evt.preventDefault();
+		event.preventDefault();
 		if (!validateAccount()) {
 			return;
 		}

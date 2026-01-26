@@ -1,105 +1,122 @@
+<%#
+  Purpose:
+  - Signup page template.
+  - Two-step signup form: account credentials + profile details.
+%>
 <% const title = "Sign up — Health Care"; %>
 <%- include('../../partials/header', { title, currentUser }) %>
 
 <section class="auth-shell">
-	<div class="auth-card">
-		<div class="auth-panel">
-			<h1 class="auth-title">Sign up</h1>
+    <div class="auth-card">
+        <div class="auth-panel">
+            <h1 class="auth-title">Sign up</h1>
 
-			<% if (error) { %>
-				<div class="alert" role="alert"><%= error %></div>
-			<% } %>
+            <% if (error) { %>
+                <div class="toast toast--error" role="status"><%= error %></div>
+            <% } %>
 
-			<div id="signupToast" class="toast toast--error" hidden role="status" aria-live="polite"></div>
+            <div id="signupToast" class="toast toast--error" hidden role="status"></div>
 
-			<form id="signupForm" method="post" action="/signup" class="form" novalidate>
-				<div id="signupStepAccount" class="form-step is-active">
-					<div class="field">
-						<label for="signupEmail">Email</label>
-						<input id="signupEmail" name="email" type="email" required value="<%= values.email ?? '' %>" autocomplete="email" />
-					</div>
+            <form id="signupForm" method="post" action="/signup" class="form" novalidate>
+                <div id="signupStepAccount" class="form-step is-active">
+                    <div class="field">
+                        <label for="signupEmail">Email</label>
+                        <input id="signupEmail" name="email" type="email" required value="<%= values.email ?? '' %>"
+                               autocomplete="email"/>
+                    </div>
 
-					<div class="field">
-						<label for="signupPassword">Password</label>
-						<input id="signupPassword" name="password" type="password" required autocomplete="new-password" />
-					</div>
+                    <div class="field">
+                        <label for="signupPassword">Password</label>
+                        <input id="signupPassword" name="password" type="password" required
+                               autocomplete="new-password"/>
+                    </div>
 
-					<div class="field">
-						<label for="signupConfirm">Confirm password</label>
-						<input id="signupConfirm" name="confirmPassword" type="password" required autocomplete="new-password" />
-					</div>
+                    <div class="field">
+                        <label for="signupConfirm">Confirm password</label>
+                        <input id="signupConfirm" name="confirmPassword" type="password" required
+                               autocomplete="new-password"/>
+                    </div>
 
-					<label class="check">
-						<input name="acceptTerms" type="checkbox" value="yes" <%= (values.acceptTerms ?? '') === 'yes' ? 'checked' : '' %> required />
-						<span>I accept the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a></span>
-					</label>
+                    <label class="check">
+                        <input name="acceptTerms" type="checkbox"
+                               value="yes" <%= (values.acceptTerms ?? '') === 'yes' ? 'checked' : '' %> required/>
+                        <span>I accept the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a></span>
+                    </label>
 
-					<label class="check">
-						<input name="acceptPrivacy" type="checkbox" value="yes" <%= (values.acceptPrivacy ?? '') === 'yes' ? 'checked' : '' %> required />
-						<span>I accept the <a href="/terms#privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></span>
-					</label>
+                    <label class="check">
+                        <input name="acceptPrivacy" type="checkbox"
+                               value="yes" <%= (values.acceptPrivacy ?? '') === 'yes' ? 'checked' : '' %> required/>
+                        <span>I accept the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a></span>
+                    </label>
 
-					<div class="step-actions">
-						<button id="nextStepButton" type="button" class="btn btn-primary">Next</button>
-					</div>
-				</div>
+                    <div class="step-actions">
+                        <button id="nextStepButton" type="button" class="btn btn-primary">Next</button>
+                    </div>
+                </div>
 
-				<div id="signupStepProfile" class="form-step">
-					<div class="row">
-						<div class="field">
-							<label for="signupFirstName">First name</label>
-							<input id="signupFirstName" name="firstName" type="text" value="<%= values.firstName ?? '' %>" autocomplete="given-name" />
-						</div>
-						<div class="field">
-							<label for="signupLastName">Last name</label>
-							<input id="signupLastName" name="lastName" type="text" value="<%= values.lastName ?? '' %>" autocomplete="family-name" />
-						</div>
-					</div>
+                <div id="signupStepProfile" class="form-step">
+                    <div class="row">
+                        <div class="field">
+                            <label for="signupFirstName">First name</label>
+                            <input id="signupFirstName" name="firstName" type="text"
+                                   value="<%= values.firstName ?? '' %>" autocomplete="given-name"/>
+                        </div>
+                        <div class="field">
+                            <label for="signupLastName">Last name</label>
+                            <input id="signupLastName" name="lastName" type="text" value="<%= values.lastName ?? '' %>"
+                                   autocomplete="family-name"/>
+                        </div>
+                    </div>
 
-					<div class="row">
-						<div class="field">
-							<label for="signupAge">Age</label>
-							<input id="signupAge" name="age" type="number" min="1" max="120" value="<%= values.age ?? '' %>" required />
-						</div>
-						<div class="field">
-							<label>Gender</label>
-							<div class="segmented" role="radiogroup" aria-label="Gender">
-								<input id="genderMale" type="radio" name="gender" value="male" required <%= (values.gender ?? '') === 'male' ? 'checked' : '' %> />
-								<label for="genderMale"><span class="segmented-icon" aria-hidden="true">♂</span>Male</label>
+                    <div class="row">
+                        <div class="field">
+                            <label for="signupAge">Age</label>
+                            <input id="signupAge" name="age" type="number" min="1" max="120"
+                                   value="<%= values.age ?? '' %>" required/>
+                        </div>
+                        <div class="field">
+                            <label>Gender</label>
+                            <div class="segmented" role="radiogroup">
+                                <input id="genderMale" type="radio" name="gender" value="male"
+                                       required <%= (values.gender ?? '') === 'male' ? 'checked' : '' %> />
+                                <label for="genderMale"><span class="segmented-icon">♂</span>Male</label>
 
-								<input id="genderFemale" type="radio" name="gender" value="female" required <%= (values.gender ?? '') === 'female' ? 'checked' : '' %> />
-								<label for="genderFemale"><span class="segmented-icon" aria-hidden="true">♀</span>Female</label>
-							</div>
-						</div>
-					</div>
+                                <input id="genderFemale" type="radio" name="gender" value="female"
+                                       required <%= (values.gender ?? '') === 'female' ? 'checked' : '' %> />
+                                <label for="genderFemale"><span class="segmented-icon">♀</span>Female</label>
+                            </div>
+                        </div>
+                    </div>
 
-					<div class="row">
-						<div class="field">
-							<label for="signupHeight">Height (cm)</label>
-							<input id="signupHeight" name="heightCm" type="number" min="50" max="250" value="<%= values.heightCm ?? '' %>" required />
-						</div>
-						<div class="field">
-							<label for="signupWeight">Weight (kg)</label>
-							<input id="signupWeight" name="weightKg" type="number" min="20" max="400" value="<%= values.weightKg ?? '' %>" required />
-						</div>
-					</div>
+                    <div class="row">
+                        <div class="field">
+                            <label for="signupHeight">Height (cm)</label>
+                            <input id="signupHeight" name="heightCm" type="number" min="50" max="250"
+                                   value="<%= values.heightCm ?? '' %>" required/>
+                        </div>
+                        <div class="field">
+                            <label for="signupWeight">Weight (kg)</label>
+                            <input id="signupWeight" name="weightKg" type="number" min="20" max="400"
+                                   value="<%= values.weightKg ?? '' %>" required/>
+                        </div>
+                    </div>
 
-					<div class="step-actions">
-						<button id="previousStepButton" type="button" class="btn btn-tonal">Back</button>
-						<button type="submit" class="btn btn-primary">Create account</button>
-					</div>
-				</div>
-			</form>
+                    <div class="step-actions">
+                        <button id="previousStepButton" type="button" class="btn btn-tonal">Back</button>
+                        <button type="submit" class="btn btn-primary">Create account</button>
+                    </div>
+                </div>
+            </form>
 
-			<p class="muted auth-foot">Already have an account? <a href="/login">Login</a></p>
-		</div>
+            <p class="muted auth-foot">Already have an account? <a href="/login">Login</a></p>
+        </div>
 
-		<div class="auth-visual" aria-hidden="true">
-			<img src="/assets/login_sider.png" alt="" class="auth-image" />
-		</div>
- 	</div>
- </section>
- 
- <script src="/js/signup.js" type="module"></script>
- 
- <%- include('../../partials/footer') %>
+        <div class="auth-visual">
+            <img src="/assets/login_sider.png" alt="" class="auth-image"/>
+        </div>
+    </div>
+</section>
+
+<script src="/js/signup.js" type="module"></script>
+
+<%- include('../../partials/footer') %>

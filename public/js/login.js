@@ -1,16 +1,32 @@
-const form = document.getElementById("loginForm");
-const toast = document.getElementById("loginToast");
+/*
+  Purpose:
+  - Client-side enhancements for the login page.
+  - Auto-dismisses server-rendered toasts and performs basic form validation.
+*/
 
-if (form && toast) {
+import { autoDismissToasts, pushToast } from "./lib/toast.js";
+
+const form = document.getElementById("loginForm");
+
+autoDismissToasts({
+	selector: ".toast",
+	delayMs: 3000,
+	errorDelayMs: 4500,
+	fadeMs: 250,
+	removeQueryParams: ["notice", "error"],
+});
+
+if (form) {
+	/**
+	 * Displays an error toast.
+	 */
 	function showToast(message) {
-		toast.textContent = String(message ?? "");
-		toast.hidden = false;
-		window.clearTimeout(toast.__hideTimer);
-		toast.__hideTimer = window.setTimeout(() => {
-			toast.hidden = true;
-		}, 3500);
+		pushToast({ message, variant: "error" });
 	}
 
+	/**
+	 * Validates the login form.
+	 */
 	function validateLogin() {
 		const email = form.querySelector('input[name="email"]');
 		const password = form.querySelector('input[name="password"]');
@@ -34,8 +50,10 @@ if (form && toast) {
 		return true;
 	}
 
+	/**
+	 * Prevents submit when validation fails.
+	 */
 	form.addEventListener("submit", (evt) => {
-		toast.hidden = true;
 		if (!validateLogin()) {
 			evt.preventDefault();
 		}
