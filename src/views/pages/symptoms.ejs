@@ -1,0 +1,64 @@
+<%#
+  Purpose:
+  - Symptoms checker feature page: select symptoms and view disease suggestions.
+%>
+
+<% const title = 'Symptoms — Health Care'; %>
+<%- include('../partials/header', { title, currentUser }) %>
+
+<h3>Symptoms checker</h3>
+
+<div class="card calories-card app-card">
+	<div class="card-body">
+		<h4>Select symptoms</h4>
+		<p class="muted">Type symptoms, choose multiple, then see the most likely diseases.</p>
+
+		<% if (error) { %>
+			<div class="toast toast--error"><%= error %></div>
+		<% } %>
+		<% if (notice) { %>
+			<div class="toast" data-autodismiss="true"><%= notice %></div>
+		<% } %>
+
+		<div class="typeahead">
+			<div class="typeahead-field">
+				<label class="typeahead-label" for="symptomSearch">Symptoms</label>
+				<input id="symptomSearch" type="text" autocomplete="off" placeholder="Type a symptom..." />
+				<div id="symptomSuggestions" class="typeahead-suggestions" hidden></div>
+			</div>
+		</div>
+
+		<div class="multiselect">
+			<div class="multiselect-head">
+				<h4>Selected symptoms</h4>
+				<div class="multiselect-total">
+					<span class="muted">Age:</span>
+					<strong><%= profile.age ?? '-' %></strong>
+					<span class="muted">Gender:</span>
+					<strong><%= profile.gender ?? '-' %></strong>
+				</div>
+			</div>
+
+			<div id="symptomSelectedList" class="multiselect-list">
+				<p class="muted" id="symptomEmpty">No symptoms selected yet.</p>
+			</div>
+
+			<div class="multiselect-actions">
+				<button id="symptomAnalyze" type="button" class="btn btn-primary" disabled>Analyze</button>
+				<button id="symptomClear" type="button" class="btn btn-secondary" disabled>Clear</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="card calories-logs app-card" id="diseaseResultsCard" hidden>
+	<div class="card-body">
+		<h4>Possible diseases</h4>
+		<p class="muted" id="diseaseResultsHint">Pick one to add to your profile.</p>
+		<div id="diseaseResults"></div>
+	</div>
+</div>
+
+<script type="module" src="/js/symptoms.js"></script>
+
+<%- include('../partials/footer') %>
