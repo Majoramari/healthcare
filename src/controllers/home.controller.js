@@ -1,3 +1,8 @@
+/*
+  Purpose:
+  - Renders public pages (home/landing) and static legal pages.
+*/
+
 import prisma from "../lib/prisma.js";
 
 const homeController = {
