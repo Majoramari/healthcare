@@ -1,6 +1,78 @@
+<%#
+  Purpose:
+  - Calories feature page: food search, selection UI, and recent calorie logs.
+%>
 <% const title = 'Calories — Health Care'; %>
+<% const formatDateTime = (value) => new Date(value).toLocaleString(); %>
 <%- include('../partials/header', { title, currentUser }) %>
 
+<h3>Calories</h3>
 
+<div class="card calories-card app-card">
+    <div class="card-body">
+        <h4>Search food</h4>
+        <p class="muted">Pick foods and quantities, then add them to your log.</p>
+
+        <% if (error) { %>
+            <div class="toast toast--error"><%= error %></div>
+        <% } %>
+        <% if (notice) { %>
+            <div class="toast" data-autodismiss="true"><%= notice %></div>
+        <% } %>
+
+        <div class="calories-search">
+            <div class="calories-search-field">
+                <label class="calories-label" for="caloriesFoodSearch">Food</label>
+                <input id="caloriesFoodSearch" type="text" autocomplete="off" placeholder="Type to search..."/>
+                <div id="caloriesSuggestions" class="calories-suggestions" hidden></div>
+            </div>
+        </div>
+
+        <div class="calories-selected">
+            <div class="calories-selected-head">
+                <h4>Selected foods</h4>
+                <div class="calories-total">
+                    <span class="muted">Total calories:</span>
+                    <strong id="caloriesTotal">0</strong>
+                </div>
+            </div>
+
+            <div id="caloriesSelectedList" class="calories-selected-list">
+                <p class="muted" id="caloriesEmpty">No foods selected yet.</p>
+            </div>
+
+            <div class="calories-actions">
+                <button id="caloriesSubmit" type="button" class="btn btn-primary" disabled>Add to log</button>
+                <button id="caloriesClear" type="button" class="btn btn-secondary" disabled>Clear</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card calories-logs app-card">
+    <div class="card-body">
+        <h4>Recent logs</h4>
+        <% if (Array.isArray(logs) && logs.length) { %>
+            <div class="calories-log-list">
+                <% logs.forEach((log) => { %>
+                    <div class="calories-log-row" data-delete-url="/api/calorie-logs/<%= log.id %>">
+                        <div class="calories-log-item swipe-delete-item">
+                            <div>
+                                <strong><%= log.foodName %></strong>
+                                <span class="muted"> x <%= log.quantity %></span>
+                            </div>
+                            <div class="muted"><%= formatDateTime(log.date) %></div>
+                            <div><strong><%= log.calories %></strong> kcal</div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="muted">No calorie logs yet.</p>
+        <% } %>
+    </div>
+</div>
+
+<script type="module" src="/js/calories.js"></script>
 
 <%- include('../partials/footer') %>
