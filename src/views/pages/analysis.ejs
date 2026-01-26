@@ -1,0 +1,92 @@
+<%#
+  Purpose:
+  - Medical analysis feature page: check a test value and manage recent medical test records.
+%>
+<% const title = 'Medical Analysis — Health Care'; %>
+<% const formatDateTime = (value) => new Date(value).toLocaleString(); %>
+<% const formatStatusClass = (status) => String(status ?? '').toLowerCase(); %>
+<%- include('../partials/header', { title, currentUser }) %>
+
+<h3>Medical Analysis</h3>
+
+<div class="card calories-card app-card">
+    <div class="card-body">
+        <h4>Check a medical test</h4>
+        <p class="muted">Search a test, enter your value, then check if it is low/normal/high.</p>
+
+        <% if (error) { %>
+            <div class="toast toast--error"><%= error %></div>
+        <% } %>
+        <% if (notice) { %>
+            <div class="toast" data-autodismiss="true"><%= notice %></div>
+        <% } %>
+
+        <div class="typeahead">
+            <div class="typeahead-field">
+                <label class="typeahead-label" for="analysisTestSearch">Medical test</label>
+                <input id="analysisTestSearch" type="text" autocomplete="off" placeholder="Type a test name..."/>
+                <div id="analysisTestSuggestions" class="typeahead-suggestions" hidden></div>
+            </div>
+        </div>
+
+        <div class="multiselect">
+            <div class="multiselect-head">
+                <h4>Selected test</h4>
+            </div>
+
+            <div id="analysisTestSelectedList" class="multiselect-list">
+                <p class="muted" id="analysisTestEmpty">No test selected yet.</p>
+            </div>
+        </div>
+
+        <div class="analysis-row">
+            <div class="analysis-field">
+                <label class="typeahead-label" for="analysisValue">Your value</label>
+                <input id="analysisValue" type="number" step="any" placeholder="Enter value"/>
+            </div>
+            <div class="analysis-field">
+                <label class="typeahead-label" for="analysisCheck">&nbsp;</label>
+                <button id="analysisCheck" type="button" class="btn btn-primary" disabled>Check</button>
+            </div>
+        </div>
+
+        <div id="analysisResult" class="analysis-result" hidden></div>
+
+        <div class="multiselect-actions">
+            <button id="analysisAdd" type="button" class="btn btn-primary" disabled>Add to profile</button>
+        </div>
+    </div>
+</div>
+
+<div class="card calories-logs app-card">
+    <div class="card-body">
+        <h4>Recent medical tests</h4>
+        <% if (Array.isArray(records) && records.length) { %>
+            <div class="calories-log-list">
+                <% records.forEach((r) => { %>
+                    <% const statusClass = formatStatusClass(r.status); %>
+                    <div class="calories-log-row" data-delete-url="/api/medical-test-records/<%= r.id %>">
+                        <div class="calories-log-item swipe-delete-item">
+                            <div>
+                                <strong><%= r.testName %></strong>
+                                <div class="muted">Range: <%= r.low %> – <%= r.high %> <%= r.unit %></div>
+                            </div>
+                            <div class="muted"><%= formatDateTime(r.createdAt) %></div>
+                            <div>
+                                <strong><%= r.value %></strong>
+                                <span class="muted"><%= ` ${r.unit}` %></span>
+                                <span class="badge badge--<%= statusClass %>"><%= r.status %></span>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="muted">No medical test records yet.</p>
+        <% } %>
+    </div>
+</div>
+
+<script type="module" src="/js/analysis.js"></script>
+
+<%- include('../partials/footer') %>
