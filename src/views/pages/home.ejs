@@ -1,3 +1,8 @@
+<%#
+  Purpose:
+  - Home page template.
+  - Shows a landing page for logged-out users and blog posts for logged-in users.
+%>
 <% const title = 'Home — Health Care'; %>
 <% const isLanding = !currentUser; %>
 <%- include('../partials/header', { title, currentUser, isLanding }) %>
