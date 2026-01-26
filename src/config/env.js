@@ -1,8 +1,26 @@
+/*
+  Purpose:
+  - Centralized environment variable parsing + validation.
+  - Fail fast at startup if required configuration is missing.
+*/
+
 import { z } from "zod";
+
+/**
+ * Builds a Zod schema for an optional non-empty string.
+ *
+ * - Empty strings are treated as `undefined`.
+ * - Useful for optional credentials where users might leave an env var present but blank.
+ */
+const optionalString = () =>
+	z.preprocess(
+		(v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+		z.string().min(1).optional(),
+	);
 
 const envSchema = z
 	.object({
-		NODE_ENV: z.enum(["development", "production"]),
+		NODE_ENV: z.enum(["development", "production"]).default("development"),
 		PORT: z.preprocess(
 			(v) => Number(v),
 			z.number().int().positive().default(3000),
@@ -12,15 +30,9 @@ const envSchema = z
 			.min(1, { error: "Database URL is required" }),
 		SESSION_SECRET: z.string().min(1, { error: "Session secret is required" }),
 
-		CLOUDINARY_CLOUD_NAME: z
-			.string()
-			.min(1, { error: "Cloudinary cloud name is required" }),
-		CLOUDINARY_API_KEY: z
-			.string()
-			.min(1, { error: "Cloudinary API key is required" }),
-		CLOUDINARY_API_SECRET: z
-			.string()
-			.min(1, { error: "Cloudinary API secret is required" }),
+		CLOUDINARY_CLOUD_NAME: optionalString(),
+		CLOUDINARY_API_KEY: optionalString(),
+		CLOUDINARY_API_SECRET: optionalString(),
 	})
 	.superRefine((data, ctx) => {
 		const anySet = Boolean(
