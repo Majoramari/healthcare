@@ -13,9 +13,6 @@ import prisma from "../lib/prisma.js";
  * Notes:
  * - If Cloudinary is not configured, the DB delete still proceeds.
  * - Cloudinary delete failures are logged but do not block deleting the DB record.
- *
- * @param {string} postId
- * @returns {Promise<import("../generated/prisma/client.ts").BlogPost>}
  */
 export async function deleteBlogPostWithImage(postId) {
 	const post = await prisma.blogPost.findUnique({
